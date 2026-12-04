@@ -208,10 +208,10 @@
       "version": "11.0.3-1.11"
     },
     "rtl88x2bu-dkms-git": {
-      "filename": "rtl88x2bu-dkms-git-5.13.1.r227.465ae7c-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261027-153552-rtl88x2bu-dkms-git",
+      "filename": "rtl88x2bu-dkms-git-5.13.1.r228.dbbd779-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261204-152721-rtl88x2bu-dkms-git",
       "version": "5.13.1.r209.fcf8bf2-1",
-      "vcs_ref": "465ae7cb522a382adc85ea5c31f228af8d172148"
+      "vcs_ref": "dbbd779cd59bcb65c2dd8e88182de810d27be1fd"
     },
     "rtl88x2bu-openhd-dkms-git": {
       "filename": "rtl88x2bu-openhd-dkms-git-5.13.1.r284.g111d1f2-1-any.pkg.tar.zst",
