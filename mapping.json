@@ -122,9 +122,9 @@
       "version": "2.46.4-1"
     },
     "vencord-installer": {
-      "filename": "vencord-installer-1.4.2-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20260918-211952-vencord-installer",
-      "version": "1.4.2-1"
+      "filename": "vencord-installer-1.5.2-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261204-062502-vencord-installer",
+      "version": "1.5.2-1"
     },
     "mozc": {
       "filename": "mozc-3.34.6345-1-x86_64.pkg.tar.zst",
