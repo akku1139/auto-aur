@@ -49,3 +49,4 @@ audio.cpp-git
 audio.cpp-vulkan-git
 audio.cpp-hip-git
 audio.cpp-cuda-git
+nvdriver-git
