@@ -247,10 +247,10 @@
       "version": "6.0.0-2"
     },
     "stable-diffusion.cpp-vulkan-git": {
-      "filename": "stable-diffusion.cpp-vulkan-git-r1204.682da3a-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261208-114346-stable-diffusion.cpp-vulkan-git",
+      "filename": "stable-diffusion.cpp-vulkan-git-r1206.baf0da0-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261209-002031-stable-diffusion.cpp-vulkan-git",
       "version": "r972.68285df-1",
-      "vcs_ref": "682da3a5331d58b9b2a42e5374cfef77227441b7"
+      "vcs_ref": "baf0da07f2366407f088f8af3b4bd1538d7c5393"
     },
     "python-minilzo": {
       "filename": "python-minilzo-1.2-1-x86_64.pkg.tar.zst",
@@ -281,11 +281,6 @@
       "filename": "nvdriver-git-0.1.3.ad107.r1120.gfa7f4f1542-1-x86_64.pkg.tar.zst",
       "release_tag": "build-20261204-152655-nvdriver-git",
       "version": "0.1.3.ad107.r1106.gd004e45954-1"
-    },
-    "irlume-kcm": {
-      "filename": "irlume-kcm-0.17.0-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261208-235540-irlume",
-      "version": ""
     }
   }
 }
