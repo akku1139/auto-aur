@@ -178,9 +178,9 @@
       "version": "1.0.1-1"
     },
     "pi-coding-agent-bin": {
-      "filename": "pi-coding-agent-bin-1.8.0-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261204-061818-pi-coding-agent-bin",
-      "version": "1.8.0-1"
+      "filename": "pi-coding-agent-bin-1.9.0-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261210-185945-pi-coding-agent-bin",
+      "version": "1.9.0-1"
     },
     "pi-ext-awsdocs": {
       "filename": "pi-ext-awsdocs-1.1.0-1-any.pkg.tar.zst",
