@@ -242,9 +242,9 @@
       "vcs_ref": "1a809329cab12fde5f11ed28f5f4999de07fcdfd"
     },
     "ghidra-mcp": {
-      "filename": "ghidra-mcp-6.0.0-2-any.pkg.tar.zst",
-      "release_tag": "build-20260908-165545-ghidra-mcp",
-      "version": "6.0.0-2"
+      "filename": "ghidra-mcp-7.1.0-2-any.pkg.tar.zst",
+      "release_tag": "build-20261211-111513-ghidra-mcp",
+      "version": "7.1.0-2"
     },
     "stable-diffusion.cpp-vulkan-git": {
       "filename": "stable-diffusion.cpp-vulkan-git-r1218.1f84309-1-x86_64.pkg.tar.zst",
