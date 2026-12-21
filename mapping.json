@@ -277,9 +277,10 @@
       "vcs_ref": "ed9ee61ed3d6ad90105a91e518aeac24b7d06fdf"
     },
     "nvdriver-git": {
-      "filename": "nvdriver-git-0.1.3.ad107.r1992.gac25b06da0-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261216-003337-nvdriver-git",
-      "version": "0.1.3.ad107.r1984.g40bef8d0c2-1"
+      "filename": "nvdriver-git-0.1.3.ad107.r2441.g8cbe9ee2bf-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261221-133323-nvdriver-git",
+      "version": "0.1.3.ad107.r1984.g40bef8d0c2-1",
+      "vcs_ref": "8cbe9ee2bfb42c14a39a9f842c2762c78e0eb542"
     },
     "python-dt-schema": {
       "filename": "python-dt-schema-2026.09-1-any.pkg.tar.zst",
