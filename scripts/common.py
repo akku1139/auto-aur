@@ -110,6 +110,8 @@ def parse_vcs_source(srcinfo: str) -> Optional[Tuple[str, str]]:
         line = line.strip()
         if line.startswith('source = '):
             src = line.split(' = ', 1)[1].strip()
+            if '::' in src:
+                src = src.split('::', 1)[1]
             url = None
             frag = ''
             if src.startswith('git+'):
