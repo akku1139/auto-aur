@@ -27,7 +27,6 @@ vencord-installer
 vencord-installer-cli-bin
 wakatime
 tascam-control-panel-git
-rocm-gfx103x-bin
 pi-coding-agent
 pi-coding-agent-bin
 pi-coding-agent-git
