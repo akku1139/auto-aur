@@ -142,9 +142,9 @@
       "version": "5.1.0-1"
     },
     "vencord-installer-cli-bin": {
-      "filename": "vencord-installer-cli-bin-1.5.2-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261204-045158-vencord-installer-cli-bin",
-      "version": "1.5.2-1"
+      "filename": "vencord-installer-cli-bin-1.6.1-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261222-042711-vencord-installer-cli-bin",
+      "version": "1.6.1-1"
     },
     "osu-lazer": {
       "filename": "osu-lazer-2026.1215.0-1-x86_64.pkg.tar.zst",
