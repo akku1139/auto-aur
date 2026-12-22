@@ -286,6 +286,12 @@
       "filename": "python-dt-schema-2026.09-1-any.pkg.tar.zst",
       "release_tag": "build-20261217-223354-python-dt-schema",
       "version": "2026.09-1"
+    },
+    "axial-git": {
+      "filename": "axial-git-r475.gad191c4e9d-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261222-115036-axial-git",
+      "version": "r277.g13e807f74e-1",
+      "vcs_ref": "ad191c4e9d8d4d5575015d8577ddbb25ca2ce121"
     }
   }
 }
