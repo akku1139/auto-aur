@@ -49,3 +49,4 @@ audio.cpp-vulkan-git
 audio.cpp-cuda-git
 nvdriver-git
 python-dt-schema
+axial-git
