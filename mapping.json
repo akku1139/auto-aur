@@ -183,10 +183,10 @@
       "version": "1.1.0-1"
     },
     "pi-coding-agent-git": {
-      "filename": "pi-coding-agent-git-1.11.0.r104.gce15659d41-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261223-133847-pi-coding-agent-git",
+      "filename": "pi-coding-agent-git-1.11.0.r110.gcd51c3b978-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261223-154334-pi-coding-agent-git",
       "version": "1.8.0.r613.g0c09d43a72-1",
-      "vcs_ref": "ce15659d41909fb4e43b6df9f5a069815f881fe3"
+      "vcs_ref": "8b3b52529743a949f4e8aeb1ec8cb843a97b990a"
     },
     "pi-ext-spellcheck": {
       "filename": "pi-ext-spellcheck-0.1.1-1-any.pkg.tar.zst",
