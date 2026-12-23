@@ -50,3 +50,4 @@ audio.cpp-cuda-git
 nvdriver-git
 python-dt-schema
 axial-git
+python-dtschema-git
