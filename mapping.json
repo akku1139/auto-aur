@@ -259,10 +259,10 @@
       "version": "1.4.0-1"
     },
     "audio.cpp-cuda-git": {
-      "filename": "audio.cpp-cuda-git-r1670.3383761-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261222-110900-audio.cpp-cuda-git",
+      "filename": "audio.cpp-cuda-git-r1681.9d6b50e-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261223-045056-audio.cpp-cuda-git",
       "version": "r424.5fda891-1",
-      "vcs_ref": "3383761b6a99419a538f7a1bca7e0ba378130288"
+      "vcs_ref": "9d6b50e9e3ac51b4d398f87a06bb8545037b77c4"
     },
     "audio.cpp-git": {
       "filename": "audio.cpp-git-r1681.9d6b50e-1-x86_64.pkg.tar.zst",
@@ -292,11 +292,6 @@
       "release_tag": "build-20261222-115036-axial-git",
       "version": "r277.g13e807f74e-1",
       "vcs_ref": "ad191c4e9d8d4d5575015d8577ddbb25ca2ce121"
-    },
-    "irlume-kcm": {
-      "filename": "irlume-kcm-0.19.0-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261223-030325-irlume",
-      "version": ""
     }
   }
 }
