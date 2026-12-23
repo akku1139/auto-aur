@@ -243,10 +243,10 @@
       "version": "7.2.0-1"
     },
     "stable-diffusion.cpp-vulkan-git": {
-      "filename": "stable-diffusion.cpp-vulkan-git-r1288.addada6-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261223-124454-stable-diffusion.cpp-vulkan-git",
+      "filename": "stable-diffusion.cpp-vulkan-git-r1295.0ea696d-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261223-141355-stable-diffusion.cpp-vulkan-git",
       "version": "r972.68285df-1",
-      "vcs_ref": "addada676a2a1f23b49c69ad416185b72b74084d"
+      "vcs_ref": "d47b15fd804b8e20f1067cc5ef799954e4f1bb3a"
     },
     "python-minilzo": {
       "filename": "python-minilzo-1.2-1-x86_64.pkg.tar.zst",
