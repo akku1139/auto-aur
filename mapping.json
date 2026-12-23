@@ -300,10 +300,10 @@
       "vcs_ref": "7f5e7dc518de66b6ca1ad04fbefb60af09b84fdf"
     },
     "meltype-chimera-git": {
-      "filename": "meltype-chimera-git-r6160.75b77b8a-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261223-135126-meltype-chimera-git",
+      "filename": "meltype-chimera-git-r6166.70c07754-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261223-155653-meltype-chimera-git",
       "version": "r6153.cd2f0a2c-2",
-      "vcs_ref": "75b77b8ab8435e94d8064e5ca0c19b6e86ebac3d"
+      "vcs_ref": "70c07754d82bb39c6f758f73ef13826b3a1cb402"
     }
   }
 }
