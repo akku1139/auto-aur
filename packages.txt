@@ -51,3 +51,4 @@ nvdriver-git
 python-dt-schema
 axial-git
 python-dtschema-git
+meltype-chimera-git
