@@ -298,6 +298,12 @@
       "release_tag": "build-20261223-111740-python-dtschema-git",
       "version": "2026.06.r1.2203c17-1",
       "vcs_ref": "7f5e7dc518de66b6ca1ad04fbefb60af09b84fdf"
+    },
+    "meltype-chimera-git": {
+      "filename": "meltype-chimera-git-r6156.373f0c8b-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261223-131907-meltype-chimera-git",
+      "version": "r6153.cd2f0a2c-2",
+      "vcs_ref": "373f0c8bf726090ffa86616ac14d5a65ab5161c6"
     }
   }
 }
