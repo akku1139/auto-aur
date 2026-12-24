@@ -300,10 +300,10 @@
       "vcs_ref": "7f5e7dc518de66b6ca1ad04fbefb60af09b84fdf"
     },
     "meltype-chimera-git": {
-      "filename": "meltype-chimera-git-r6887.83174773-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261224-063349-meltype-chimera-git",
+      "filename": "meltype-chimera-git-r6904.ffffb0df-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261224-161319-meltype-chimera-git",
       "version": "r6153.cd2f0a2c-2",
-      "vcs_ref": "831747730c6caf6aa8201cda91474249a8fdb5b5"
+      "vcs_ref": "49fc9c2eed38bf526333d9ed4dd13ceaedb4956e"
     },
     "pi-coding-agent": {
       "filename": "pi-coding-agent-0.85.1-1-x86_64.pkg.tar.zst",
