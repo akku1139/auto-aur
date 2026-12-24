@@ -340,14 +340,30 @@ jobs:
                 for f in "$RELEASE_DIR"/*.pkg.tar.zst; do assets+=("$f"); done
                 for f in "$RELEASE_DIR"/*.pkg.tar.zst.sig; do assets+=("$f"); done
 
-                # repo-data の更新は他シャードと競合しうるので publish.sh がリトライする
-                if ! gh release create "$TAG" --title "Build $pkgbase" --notes "Updated packages" "${assets[@]}"; then
-                  echo "::warning::release creation failed for $pkgbase"
-                  echo "$pkgbase" >> failed_pkgs.txt
-                elif ! publish_repo_data "$pkgbase" "$RELEASE_DIR" "$TAG"; then
+                # repo-data の更新は他シャードと競合しうるので publish.sh がリトライする。
+                # publish を先にやる: 成功すると repo-data-target.txt に push した repo-data
+                # コミットの SHA が入るので、release のタグをそのコミットに付ける
+                # （--target 未指定だと既定ブランチの先頭に付いてしまう）。タグが指す
+                # repo-data の状態と mapping.json の release_tag が一致する。
+                if ! publish_repo_data "$pkgbase" "$RELEASE_DIR" "$TAG"; then
                   echo "::warning::repo-data publish failed for $pkgbase"
                   echo "$pkgbase" >> failed_pkgs.txt
                 else
+                  REPO_DATA_SHA="$(cat repo-data-target.txt)"
+                  release_created=0
+                  for attempt in 1 2 3 4 5; do
+                    if gh release create "$TAG" --target "$REPO_DATA_SHA" \
+                         --title "Build $pkgbase" --notes "Updated packages" "${assets[@]}"; then
+                      release_created=1
+                      break
+                    fi
+                    echo "::warning::release creation failed for $pkgbase (attempt $attempt/5)"
+                    sleep $(( attempt * 5 ))
+                  done
+                  if [ "$release_created" -ne 1 ]; then
+                    echo "::warning::giving up on release $TAG for $pkgbase (repo-data already references it)"
+                    echo "$pkgbase" >> failed_pkgs.txt
+                  fi
                   rm -rf "$RELEASE_DIR"
                 fi
               fi

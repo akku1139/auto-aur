@@ -10,9 +10,13 @@
 #   source scripts/publish.sh
 #   publish_repo_data <pkgbase> <release_dir> <release_tag> [attempts]
 #
+# 成功すると、push した repo-data のコミット SHA が
+# REPO_DATA_TARGET_SHA（既定 repo-data-target.txt）に書かれる。
+#
 # 上書き可能な環境変数（テスト用）:
 #   PUBLISH_ATTEMPT_SCRIPT=scripts/publish_attempt.sh
 #   PREPARED_LOCK=prepared-lock.json
+#   REPO_DATA_TARGET_SHA=repo-data-target.txt
 
 publish_repo_data() {
   local pkgbase="$1"
@@ -21,6 +25,7 @@ publish_repo_data() {
   local attempts="${4:-10}"
   local attempt_script="${PUBLISH_ATTEMPT_SCRIPT:-scripts/publish_attempt.sh}"
   local prepared_lock="${PREPARED_LOCK:-prepared-lock.json}"
+  local target_sha="${REPO_DATA_TARGET_SHA:-repo-data-target.txt}"
   local attempt
 
   if [ ! -f "$prepared_lock" ]; then
@@ -32,8 +37,10 @@ publish_repo_data() {
     return 1
   fi
 
+  rm -f "$target_sha"
+
   for attempt in $(seq 1 "$attempts"); do
-    if bash -euo pipefail "$attempt_script" "$pkgbase" "$release_dir" "$release_tag"; then
+    if REPO_DATA_TARGET_SHA="$target_sha" bash -euo pipefail "$attempt_script" "$pkgbase" "$release_dir" "$release_tag"; then
       return 0
     fi
     echo "::warning::repo-data publish for $pkgbase failed (attempt $attempt/$attempts), retrying"

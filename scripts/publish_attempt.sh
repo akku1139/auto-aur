@@ -26,6 +26,7 @@
 #   PREPARED_LOCK=prepared-lock.json
 #   UPDATE_SCRIPT=scripts/update_repo_data.py
 #   MISSING_PACKAGES=missing_packages.txt
+#   REPO_DATA_TARGET_SHA=repo-data-target.txt  (push した repo-data コミットの SHA を書く)
 # （どちらも呼び出し時のカレントディレクトリ = ワークスペースルート基準）
 set -euo pipefail
 
@@ -37,6 +38,7 @@ repo_data="$(realpath "${REPO_DATA_DIR:-repo-data}")"
 prepared_lock="$(realpath "${PREPARED_LOCK:-prepared-lock.json}")"
 update_script="$(realpath "${UPDATE_SCRIPT:-scripts/update_repo_data.py}")"
 missing_packages="$(realpath -m "${MISSING_PACKAGES:-missing_packages.txt}")"
+target_sha_file="$(realpath -m "${REPO_DATA_TARGET_SHA:-repo-data-target.txt}")"
 release_dir="$(realpath "$release_dir")"
 
 cd "$repo_data"
@@ -70,3 +72,7 @@ git -c user.name="github-actions[bot]" \
     -c user.email="github-actions[bot]@users.noreply.github.com" \
     commit -m "Update repo-data for $pkgbase" || true
 git push --quiet origin HEAD:repo-data
+
+# push したコミットの SHA。build.yml はこのコミットに release のタグを付ける
+# （release が指す repo-data の状態と mapping.json の release_tag を一致させる）。
+git rev-parse HEAD > "$target_sha_file"
