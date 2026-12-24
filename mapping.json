@@ -301,9 +301,9 @@
     },
     "meltype-chimera-git": {
       "filename": "meltype-chimera-git-r6909.91630f6b3-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261224-201512-meltype-chimera-git",
+      "release_tag": "build-20261224-203114-meltype-chimera-git",
       "version": "r6153.cd2f0a2c-2",
-      "vcs_ref": "7afc2e36a2fedb9ff833c197f8dc311ad971ddde"
+      "vcs_ref": "91630f6b325e9ab176e02b4a8762573e7bd56494"
     },
     "pi-coding-agent": {
       "filename": "pi-coding-agent-0.85.1-1-x86_64.pkg.tar.zst",
