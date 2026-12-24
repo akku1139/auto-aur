@@ -39,6 +39,8 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       has_work: ${{ steps.plan.outputs.has_work }}
+      plan: ${{ steps.plan.outputs.plan }}
+      missing_packages: ${{ steps.plan.outputs.missing_packages }}
     steps:
       - name: Install git
         run: pacman -Syu --noconfirm git
@@ -118,19 +120,26 @@ jobs:
           else
             echo "has_work=false" >> "$GITHUB_OUTPUT"
           fi
+          # artifact は使わない。build ジョブが必要とするものは job outputs で渡す
+          # （shards.json / missing_packages.txt）。更新後の lock.json は repo-data に
+          # push して build ジョブの checkout で拾わせる（outputs には大きすぎる）。
+          echo "plan=$(jq -c . shards.json)" >> "$GITHUB_OUTPUT"
+          # missing_packages.txt は missing が無いときは生成されないので空でも通す
+          echo "missing_packages=$(paste -sd' ' missing_packages.txt 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
 
-      - name: Upload plan artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: plan
-          retention-days: 1
-          # missing_packages.txt は missing が無いときは生成されない
-          if-no-files-found: ignore
-          path: |
-            repo-data/lock.json
-            repo-data/mapping.json
-            missing_packages.txt
-            shards.json
+      - name: Push updated lock.json to repo-data
+        run: |
+          set -x
+          cd repo-data
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add lock.json
+          if git diff --cached --quiet; then
+            echo "lock.json unchanged"
+          else
+            git commit -m "Update lock.json"
+            git push origin HEAD:repo-data
+          fi
 
   # シャードごとに別ランナーで並列ビルドする。依存し合う pkgbase は必ず同じシャードに入るので
   # シャード間に順序関係は無い（needs チェーン不要）。
@@ -179,11 +188,6 @@ jobs:
             repo-add repo/auto-aur/x86_64/auto-aur.db.tar.gz
           fi
 
-      - name: Download plan artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: plan
-
       - uses: actions/cache@v5
         with:
           path: |
@@ -204,13 +208,23 @@ jobs:
           git config --global --add safe.directory .
 
       - name: Prepare shard inputs
+        env:
+          PLAN_JSON: ${{ needs.prepare.outputs.plan }}
+          MISSING_PACKAGES: ${{ needs.prepare.outputs.missing_packages }}
         run: |
           set -euo pipefail
+          printf '%s' "$PLAN_JSON" > shards.json
+          printf '%s\n' "$MISSING_PACKAGES" | tr ' ' '\n' | sed '/^$/d' > missing_packages.txt
           # publish のリトライ中に git reset --hard で上書きされないよう、prepare が生成した
           # lock.json を別名で保存しておく（scripts/publish.sh が毎回復元する）
           cp repo-data/lock.json prepared-lock.json
           jq -r --argjson s "${{ matrix.shard }}" \
             '.shards[] | select(.shard==$s) | .packages[]' shards.json > shard_packages.txt
+          # plan_shards.py は空のシャードを返さないので、ここが空なら plan の受け渡しが壊れている
+          if [ ! -s shard_packages.txt ]; then
+            echo "Error: shard ${{ matrix.shard }} has no packages (plan mismatch)" >&2
+            exit 1
+          fi
           echo "Packages for shard ${{ matrix.shard }}:"
           cat shard_packages.txt
 
@@ -374,60 +388,12 @@ jobs:
             exit 1
           fi
 
-      - name: Upload failure report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: failed-${{ matrix.shard }}
-          path: failed_pkgs.txt
-          if-no-files-found: ignore
-          retention-days: 1
-
-  # シャードの失敗と missing AUR packages を 1 箇所に集約してレポートする
-  summary:
-    name: summary
-    needs: [prepare, build]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download plan artifact
-        if: needs.prepare.result == 'success'
-        uses: actions/download-artifact@v8
-        with:
-          name: plan
-          path: plan
-
-      - name: Download failure reports
-        if: needs.prepare.result == 'success' && needs.build.result != 'skipped'
-        uses: actions/download-artifact@v8
-        with:
-          pattern: failed-*
-          path: failed
-
-      - name: Report failed packages
-        run: |
-          set -euo pipefail
-          if [ -d failed ]; then
-            find failed -name failed_pkgs.txt -exec cat {} + 2>/dev/null | sed '/^$/d' | sort -u > failed_all.txt || true
-            if [ -s failed_all.txt ]; then
-              echo "Some packages failed to build:"
-              cat failed_all.txt
-              {
-                echo "## Failed package builds"
-                echo ""
-                sed 's/^/- /' failed_all.txt
-              } >> "$GITHUB_STEP_SUMMARY"
-              exit 1
-            fi
-          fi
-          echo "No package build failures."
-
       - name: Fail if AUR packages are missing
-        if: needs.prepare.result == 'success'
+        if: always()
         run: |
-          if [ -s plan/missing_packages.txt ]; then
+          if [ -s missing_packages.txt ]; then
             echo "These packages were not found in AUR and have been removed from the repository:"
-            cat plan/missing_packages.txt
+            cat missing_packages.txt
             echo "Please remove them from packages.txt or replace them with alternatives."
             exit 1
           fi
