@@ -157,9 +157,9 @@
       "version": "2.28.5-2"
     },
     "irlume": {
-      "filename": "irlume-0.19.0-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261223-030325-irlume",
-      "version": "0.19.0-1"
+      "filename": "irlume-0.19.1-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261224-022557-irlume",
+      "version": "0.19.1-1"
     },
     "tascam-control-panel-git": {
       "filename": "tascam-control-panel-git-r141.b013e2e-1-x86_64.pkg.tar.zst",
@@ -304,6 +304,11 @@
       "release_tag": "build-20261223-155653-meltype-chimera-git",
       "version": "r6153.cd2f0a2c-2",
       "vcs_ref": "70c07754d82bb39c6f758f73ef13826b3a1cb402"
+    },
+    "irlume-kcm": {
+      "filename": "irlume-kcm-0.19.1-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261224-022557-irlume",
+      "version": ""
     }
   }
 }
