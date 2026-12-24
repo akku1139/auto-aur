@@ -266,9 +266,9 @@
     },
     "audio.cpp-git": {
       "filename": "audio.cpp-git-r1706.f59704f-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261224-070816-audio.cpp-git",
+      "release_tag": "build-20261224-112950-audio.cpp-git",
       "version": "r336.dd6b089-1",
-      "vcs_ref": "2b8a89643b52470652b228a096af1df4a1cb1e78"
+      "vcs_ref": "f59704f82f28f59137979d20691f28f331485584"
     },
     "audio.cpp-vulkan-git": {
       "filename": "audio.cpp-vulkan-git-r1706.f59704f-1-x86_64.pkg.tar.zst",
