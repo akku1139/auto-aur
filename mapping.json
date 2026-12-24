@@ -265,10 +265,10 @@
       "vcs_ref": "a3de3acaf60a2fdad645c05a5c1a19fe4d1b3e46"
     },
     "audio.cpp-git": {
-      "filename": "audio.cpp-git-r1694.1e2938b-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261223-203552-audio.cpp-git",
+      "filename": "audio.cpp-git-r1701.a89dfa6-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261224-025700-audio.cpp-git",
       "version": "r336.dd6b089-1",
-      "vcs_ref": "a3de3acaf60a2fdad645c05a5c1a19fe4d1b3e46"
+      "vcs_ref": "a89dfa695b06644e58effd308fbc7c34007c80d9"
     },
     "audio.cpp-vulkan-git": {
       "filename": "audio.cpp-vulkan-git-r1688.d7d8dd2-1-x86_64.pkg.tar.zst",
@@ -304,11 +304,6 @@
       "release_tag": "build-20261223-155653-meltype-chimera-git",
       "version": "r6153.cd2f0a2c-2",
       "vcs_ref": "70c07754d82bb39c6f758f73ef13826b3a1cb402"
-    },
-    "irlume-kcm": {
-      "filename": "irlume-kcm-0.19.1-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261224-022557-irlume",
-      "version": ""
     }
   }
 }
