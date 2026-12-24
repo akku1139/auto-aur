@@ -68,9 +68,12 @@ ln -sf auto-aur.files.tar.gz.sig repo/auto-aur/x86_64/auto-aur.files.sig
 git -c user.name="github-actions[bot]" \
     -c user.email="github-actions[bot]@users.noreply.github.com" \
     add -A
-git -c user.name="github-actions[bot]" \
-    -c user.email="github-actions[bot]@users.noreply.github.com" \
-    commit -m "Update repo-data for $pkgbase" || true
+# 「変更なし」だけを許容する。commit の失敗（フック・エラー等）は握り潰さず失敗させる。
+if ! git diff --cached --quiet; then
+  git -c user.name="github-actions[bot]" \
+      -c user.email="github-actions[bot]@users.noreply.github.com" \
+      commit -m "Update repo-data for $pkgbase"
+fi
 git push --quiet origin HEAD:repo-data
 
 # push したコミットの SHA。build.yml はこのコミットに release のタグを付ける
