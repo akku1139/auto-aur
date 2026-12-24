@@ -74,7 +74,10 @@ def main():
             for pkg in sorted(missing_packages):
                 f.write(pkg + '\n')
 
-    graph = {pkg: get_deps(pkg) & all_pkgs for pkg in all_pkgs}
+    # 自分自身への依存は辺にしない。bootstrap のため makedepends に自分と同じ名前を
+    # 書く PKGBUILD があり（例: swift-language の makedepends に swift-language）、
+    # そのままだと 1 ノードの循環として Kahn が「循環依存」で落ちる。
+    graph = {pkg: (get_deps(pkg) & all_pkgs) - {pkg} for pkg in all_pkgs}
 
     # Step 4: Compute in-degree
     in_degree = {pkg: 0 for pkg in all_pkgs}
