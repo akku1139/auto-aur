@@ -14,6 +14,10 @@ on:
         description: 'Build only these packages (space separated). Leave empty to build all changed packages.'
         required: false
         default: ''
+      shards:
+        description: 'Number of parallel build jobs (shards). Leave empty for auto (min(#dependency components, 4)).'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -25,18 +29,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  # 依存グラフを計算し、lock.json の弱連結成分をシャード（=並列ビルドジョブ）に割り当てる。
+  # 成分を丸ごと 1 シャードに入れるので、シャード間に依存関係は存在しない。
+  prepare:
+    name: prepare
     runs-on: ubuntu-latest
     container:
       image: archlinux:base-devel
-      options: --privileged
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
     steps:
-      - name: Tidy up
-        run: |
-          set -x
-          rm -r /__t/* &
-          df -h
-
       - name: Install git
         run: pacman -Syu --noconfirm git
 
@@ -48,15 +51,6 @@ jobs:
         with:
           ref: repo-data
           path: repo-data
-
-      - uses: actions/cache@v5
-        with:
-          path: |
-            /var/cache/pacman/pkg
-            /build/repo
-          # use repo-data branch?
-          key: cache-v2-${{ hashFiles('repo-data/lock.json') }}
-          restore-keys: cache-v2-
 
       - name: Install build tools
         run: |
@@ -86,10 +80,6 @@ jobs:
           if [ ! -f mapping.json ]; then
             echo '{"packages":{}}' > mapping.json
           fi
-          mkdir -p repo/auto-aur/x86_64/
-          if [ ! -f repo/auto-aur/x86_64/auto-aur.db.tar.gz ]; then
-            repo-add repo/auto-aur/x86_64/auto-aur.db.tar.gz
-          fi
 
       - name: Prepare dispatch package filter
         run: |
@@ -101,14 +91,139 @@ jobs:
           python scripts/update_lock.py packages.txt repo-data/lock.json dispatch_packages.txt
           # 循環依存があればここでエラー終了
 
-      - name: Check for missing AUR packages
-        id: missing
+      - name: Expand update list (include dependents)
         run: |
-          if [ -s missing_packages.txt ]; then
-            echo "has_missing=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_missing=false" >> "$GITHUB_OUTPUT"
+          set -x
+          cat repo-data/lock.json
+          cat repo-data/mapping.json
+          python scripts/expand_updates.py repo-data/lock.json repo-data/mapping.json final_build_list.txt dispatch_packages.txt
+          cat final_build_list.txt
+
+      - name: Plan build shards
+        id: plan
+        run: |
+          set -euo pipefail
+          SHARDS="${{ github.event.inputs.shards }}"
+          ARGS=()
+          if [ -n "$SHARDS" ]; then
+            ARGS=(--shards "$SHARDS")
           fi
+          python scripts/plan_shards.py repo-data/lock.json final_build_list.txt shards.json "${ARGS[@]}"
+          cat shards.json
+          # 空 matrix は Actions が展開できないので plan_shards.py はダミーを返す。
+          # 実際にビルドするかどうかは has_work でゲートする。
+          echo "matrix=$(jq -c '.matrix' shards.json)" >> "$GITHUB_OUTPUT"
+          if jq -e '.shards | length > 0' shards.json > /dev/null; then
+            echo "has_work=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_work=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload plan artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: plan
+          retention-days: 1
+          # missing_packages.txt は missing が無いときは生成されない
+          if-no-files-found: ignore
+          path: |
+            repo-data/lock.json
+            repo-data/mapping.json
+            missing_packages.txt
+            shards.json
+
+  # シャードごとに別ランナーで並列ビルドする。依存し合う pkgbase は必ず同じシャードに入るので
+  # シャード間に順序関係は無い（needs チェーン不要）。
+  build:
+    name: build (shard ${{ matrix.shard }})
+    needs: prepare
+    if: needs.prepare.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+      options: --privileged
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Tidy up
+        run: |
+          set -x
+          rm -r /__t/* &
+          df -h
+
+      - name: Install git
+        run: pacman -Syu --noconfirm git
+
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Checkout repo-data branch
+        uses: actions/checkout@v6
+        with:
+          ref: repo-data
+          path: repo-data
+
+      - name: Fetch repo-data files
+        run: |
+          set -x
+          cd repo-data
+          if [ ! -f lock.json ]; then
+            echo '{"version":1,"packages":[],"build_order":[]}' > lock.json
+          fi
+          if [ ! -f mapping.json ]; then
+            echo '{"packages":{}}' > mapping.json
+          fi
+          mkdir -p repo/auto-aur/x86_64/
+          if [ ! -f repo/auto-aur/x86_64/auto-aur.db.tar.gz ]; then
+            repo-add repo/auto-aur/x86_64/auto-aur.db.tar.gz
+          fi
+
+      - name: Download plan artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: plan
+
+      - uses: actions/cache@v5
+        with:
+          path: |
+            /var/cache/pacman/pkg
+            /build/repo
+          # use repo-data branch?
+          # シャード間で同じ key を save すると 1 つしか残らないのでシャード番号を key に入れる
+          key: cache-v2-${{ hashFiles('repo-data/lock.json') }}-${{ matrix.shard }}
+          restore-keys: |
+            cache-v2-${{ hashFiles('repo-data/lock.json') }}-
+            cache-v2-
+
+      - name: Install build tools
+        run: |
+          set -x
+          pacman-key --init
+          pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com
+          pacman-key --lsign-key 3056513887B78AEB
+          pacman --noconfirm -U "https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst" \
+                 "https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst"
+          echo -e "[chaotic-aur]\nInclude = /etc/pacman.d/chaotic-mirrorlist" >> /etc/pacman.conf
+
+          pacman-key --recv-key b465fd29d2ea44cc --keyserver keyserver.ubuntu.com
+          pacman-key --lsign-key b465fd29d2ea44cc
+          pacman -Syu --noconfirm base-devel python jq devtools docker github-cli pyalpm
+
+      - name: Local setup
+        run: |
+          git config --global --add safe.directory .
+
+      - name: Prepare shard inputs
+        run: |
+          set -euo pipefail
+          # publish のリトライ中に git reset --hard で上書きされないよう、prepare が生成した
+          # lock.json を別名で保存しておく（scripts/publish.sh が毎回復元する）
+          cp repo-data/lock.json prepared-lock.json
+          jq -r --argjson s "${{ matrix.shard }}" \
+            '.shards[] | select(.shard==$s) | .packages[]' shards.json > shard_packages.txt
+          echo "Packages for shard ${{ matrix.shard }}:"
+          cat shard_packages.txt
 
       - name: Mount host
         run: |
@@ -127,26 +242,10 @@ jobs:
             repo-add /build/repo/auto-aur-local.db.tar.gz
           fi
 
-      - name: Expand update list (include dependents)
-        id: check
-        run: |
-          set -x
-          cat repo-data/lock.json
-          cat repo-data/mapping.json
-          python scripts/expand_updates.py repo-data/lock.json repo-data/mapping.json final_build_list.txt dispatch_packages.txt
-          cat final_build_list.txt
-          if [ -s final_build_list.txt ]; then
-            echo "is_empty=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "is_empty=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Build build.Dockerfile
-        if: steps.check.outputs.is_empty == 'false'
         run: docker build -t aur-builder -f scripts/build.Dockerfile .
 
       - name: Import GPG key
-        if: steps.check.outputs.is_empty == 'false'
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
@@ -163,24 +262,18 @@ jobs:
           KEY_ID=$(gpg --list-secret-keys --with-colons | grep '^sec:' | head -1 | cut -d: -f5)
           echo "KEY_ID=$KEY_ID" >> $GITHUB_ENV
 
-      - name: Build packages in order
-        id: build
-        if: steps.check.outputs.is_empty == 'false'
+      - name: Build packages in shard
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -x
           shopt -s nullglob
+          source scripts/publish.sh
 
-          jq -r '.build_order[]' repo-data/lock.json > build_order.txt
+          : > failed_pkgs.txt
 
-          grep -xFf final_build_list.txt build_order.txt > sorted_build_list.txt
-          while read pkg; do
-            jq -r --arg pkg "$pkg" '.packages[] | select(.name==$pkg) | .pkgbase' repo-data/lock.json
-          done < sorted_build_list.txt | awk '!seen[$0]++' > sorted_build_list_pkgbase.txt
-
-          FAILED_PKGS=""
-          while read pkgbase; do
+          while read -r pkgbase; do
+            [ -n "$pkgbase" ] || continue
             echo "::group::$pkgbase"
             echo "Building $pkgbase"
 
@@ -246,66 +339,90 @@ jobs:
                 assets=()
                 for f in "$RELEASE_DIR"/*.pkg.tar.zst; do assets+=("$f"); done
                 for f in "$RELEASE_DIR"/*.pkg.tar.zst.sig; do assets+=("$f"); done
-                gh release create "$TAG" --title "Build $pkgbase" --notes "Updated packages" "${assets[@]}"
 
-                # Update and push repo-data
-                (
-                  cd repo-data
-                  python ../scripts/update_repo_data.py \
-                    --mapping mapping.json \
-                    --new-packages "$RELEASE_DIR" \
-                    --release-tag "$TAG" \
-                    --db-output repo/auto-aur/x86_64/auto-aur.db.tar.gz \
-                    --redirects _redirects \
-                    --gpg-key "$KEY_ID" \
-                    --remove-packages ../missing_packages.txt \
-                    --pkgbase "$pkgbase"
-                  cp ../scripts/index.html .
-                  cp ../scripts/404.html .
-                  pushd repo/auto-aur/x86_64/ >/dev/null
-                  ln -sf auto-aur.db.tar.gz.sig auto-aur.db.sig
-                  ln -sf auto-aur.files.tar.gz.sig auto-aur.files.sig
-                  popd >/dev/null
-                  git config user.name "github-actions[bot]"
-                  git config user.email "github-actions[bot]@users.noreply.github.com"
-                  git add .
-                  git commit -m "Update repo-data for $pkgbase" || echo "No changes"
-                  git push origin repo-data
-                )
-
-                # Clean up release directory
-                rm -rf "$RELEASE_DIR"
+                # repo-data の更新は他シャードと競合しうるので publish.sh がリトライする
+                if ! gh release create "$TAG" --title "Build $pkgbase" --notes "Updated packages" "${assets[@]}"; then
+                  echo "::warning::release creation failed for $pkgbase"
+                  echo "$pkgbase" >> failed_pkgs.txt
+                elif ! publish_repo_data "$pkgbase" "$RELEASE_DIR" "$TAG"; then
+                  echo "::warning::repo-data publish failed for $pkgbase"
+                  echo "$pkgbase" >> failed_pkgs.txt
+                else
+                  rm -rf "$RELEASE_DIR"
+                fi
               fi
 
               rm -f "$BEFORE_LIST" "$AFTER_LIST"
             else
               echo "::warning::$pkgbase failed"
-              FAILED_PKGS="$FAILED_PKGS $pkgbase"
+              echo "$pkgbase" >> failed_pkgs.txt
               rm -f "$BEFORE_LIST" "$AFTER_LIST"
             fi
 
             rm -rf "$BASE_DIR"
             echo "::endgroup::"
-          done < sorted_build_list_pkgbase.txt
+          done < shard_packages.txt
 
-          if [ -n "$FAILED_PKGS" ]; then
-            echo "failed=true" >> "$GITHUB_OUTPUT"
-            echo "failed_pkgs=$FAILED_PKGS" >> "$GITHUB_OUTPUT"
-            echo "Some packages failed: $FAILED_PKGS" >&2
-          else
-            echo "failed=false" >> "$GITHUB_OUTPUT"
+          if [ -s failed_pkgs.txt ]; then
+            echo "Some packages failed in shard ${{ matrix.shard }}:" >&2
+            cat failed_pkgs.txt >&2
+            exit 1
           fi
 
-      - name: Fail if package builds failed
-        if: steps.build.outputs.failed == 'true'
+      - name: Upload failure report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-${{ matrix.shard }}
+          path: failed_pkgs.txt
+          if-no-files-found: ignore
+          retention-days: 1
+
+  # シャードの失敗と missing AUR packages を 1 箇所に集約してレポートする
+  summary:
+    name: summary
+    needs: [prepare, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download plan artifact
+        if: needs.prepare.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          name: plan
+          path: plan
+
+      - name: Download failure reports
+        if: needs.prepare.result == 'success' && needs.build.result != 'skipped'
+        uses: actions/download-artifact@v8
+        with:
+          pattern: failed-*
+          path: failed
+
+      - name: Report failed packages
         run: |
-          echo "Failed packages:${{ steps.build.outputs.failed_pkgs }}"
-          exit 1
+          set -euo pipefail
+          if [ -d failed ]; then
+            find failed -name failed_pkgs.txt -exec cat {} + 2>/dev/null | sed '/^$/d' | sort -u > failed_all.txt || true
+            if [ -s failed_all.txt ]; then
+              echo "Some packages failed to build:"
+              cat failed_all.txt
+              {
+                echo "## Failed package builds"
+                echo ""
+                sed 's/^/- /' failed_all.txt
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          fi
+          echo "No package build failures."
 
       - name: Fail if AUR packages are missing
-        if: steps.missing.outputs.has_missing == 'true'
+        if: needs.prepare.result == 'success'
         run: |
-          echo "These packages were not found in AUR and have been removed from the repository:"
-          cat missing_packages.txt
-          echo "Please remove them from packages.txt or replace them with alternatives."
-          exit 1
+          if [ -s plan/missing_packages.txt ]; then
+            echo "These packages were not found in AUR and have been removed from the repository:"
+            cat plan/missing_packages.txt
+            echo "Please remove them from packages.txt or replace them with alternatives."
+            exit 1
+          fi
