@@ -304,6 +304,11 @@
       "release_tag": "build-20261224-063349-meltype-chimera-git",
       "version": "r6153.cd2f0a2c-2",
       "vcs_ref": "831747730c6caf6aa8201cda91474249a8fdb5b5"
+    },
+    "pi-coding-agent": {
+      "filename": "pi-coding-agent-0.85.1-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261224-121353-pi-coding-agent",
+      "version": "0.85.1-1"
     }
   }
 }
