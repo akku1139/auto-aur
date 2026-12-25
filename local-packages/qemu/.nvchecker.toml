@@ -1,5 +1,0 @@
-[qemu]
-source = "git"
-git = "https://gitlab.com/qemu-project/qemu.git"
-exclude_regex = ".*(rc|RC|alpha|beta).*"
-prefix = "v"
