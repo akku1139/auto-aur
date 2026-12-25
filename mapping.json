@@ -300,20 +300,15 @@
       "vcs_ref": "7f5e7dc518de66b6ca1ad04fbefb60af09b84fdf"
     },
     "meltype-chimera-git": {
-      "filename": "meltype-chimera-git-r6909.91630f6b3-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261224-203114-meltype-chimera-git",
-      "version": "r6153.cd2f0a2c-2",
-      "vcs_ref": "91630f6b325e9ab176e02b4a8762573e7bd56494"
+      "filename": "meltype-chimera-git-r6911.4780c2b82-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261225-021018-meltype-chimera-git",
+      "version": "r6153.cd2f0a2c-3",
+      "vcs_ref": "4780c2b823d453fa2f3f76b8cc4696a078887410"
     },
     "pi-coding-agent": {
       "filename": "pi-coding-agent-0.85.1-1-x86_64.pkg.tar.zst",
       "release_tag": "build-20261224-121353-pi-coding-agent",
       "version": "0.85.1-1"
-    },
-    "irlume-kcm": {
-      "filename": "irlume-kcm-0.20.0-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261225-020414-irlume",
-      "version": ""
     }
   }
 }
