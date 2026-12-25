@@ -157,9 +157,9 @@
       "version": "2.28.5-2"
     },
     "irlume": {
-      "filename": "irlume-0.19.1-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261224-022557-irlume",
-      "version": "0.19.1-1"
+      "filename": "irlume-0.20.0-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261225-020414-irlume",
+      "version": "0.20.0-1"
     },
     "tascam-control-panel-git": {
       "filename": "tascam-control-panel-git-r141.b013e2e-1-x86_64.pkg.tar.zst",
@@ -309,6 +309,11 @@
       "filename": "pi-coding-agent-0.85.1-1-x86_64.pkg.tar.zst",
       "release_tag": "build-20261224-121353-pi-coding-agent",
       "version": "0.85.1-1"
+    },
+    "irlume-kcm": {
+      "filename": "irlume-kcm-0.20.0-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261225-020414-irlume",
+      "version": ""
     }
   }
 }
