@@ -288,10 +288,10 @@
       "version": "2026.09-1"
     },
     "axial-git": {
-      "filename": "axial-git-r525.g4641cec10e-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261224-153655-axial-git",
+      "filename": "axial-git-r537.g10e7099261-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261225-054337-axial-git",
       "version": "r277.g13e807f74e-1",
-      "vcs_ref": "4641cec10ecd6c5c5b5aa828f313dc0387d7fddf"
+      "vcs_ref": "10e7099261e822d42c0b5cf327102571095741f3"
     },
     "python-dtschema-git": {
       "filename": "python-dtschema-git-2026.12.r3.7f5e7dc-1-any.pkg.tar.zst",
