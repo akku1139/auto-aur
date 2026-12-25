@@ -175,12 +175,27 @@ def fetch_aur_srcinfo(pkgbase: str) -> str:
 
 
 def parse_deps(srcinfo: str) -> Set[str]:
+    # split パッケージ（pkgbase が複数の pkgname を持つ）の .SRCINFO では、
+    # サブパッケージのセクションに「同じ PKGBUILD が産む兄弟 pkgname への
+    # バージョン付き depends」が書かれることがある（例: qemu-emulators-full が
+    # depends = qemu-block-gluster=11.0.3-1.11 のように兄弟モジュールを依存する）。
+    # これらは外部の AUR パッケージではなく同じビルドで作られる成果物なので、
+    # 依存グラフの外部辺から除外しないと、AUR に存在しない兄弟名を
+    # 「missing AUR package」と誤検出する（qemu-block-gluster で実際に発生）。
+    self_names = set()
+    for line in srcinfo.splitlines():
+        s = line.strip()
+        if s.startswith('pkgname ='):
+            self_names.add(s.split('=', 1)[1].strip())
+
     deps = set()
     for line in srcinfo.splitlines():
         line = line.strip()
         if line.startswith(('depends =', 'makedepends =')):
             dep = line.split('=', 1)[1].strip()
             dep = re.split(r'[>=<]+', dep)[0].strip()
+            if dep in self_names:
+                continue
             deps.add(dep)
     return deps
 

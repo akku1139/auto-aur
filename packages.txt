@@ -13,7 +13,9 @@ nijiexpose-bin
 yt-dlp-ejs-anyruntime
 quickjs
 vboot-utils
-karukan
+# karukan: システムの openssl が 4.x に上がると Cargo.lock 固定の openssl-sys 0.9.111 が
+# OpenSSL 4 を拒否してビルド失敗するため一時的に除外（run 51705053332）。
+# core の openssl-3 (3.5.x) compat へ向ける custom-patch を当てるか、上流の対応後に再追加する。
 overte-appimage
 overte-server-bin
 irlume
@@ -34,7 +36,6 @@ pi-ext-spellcheck
 pi-ext-cursor-rules
 pi-ext-awsdocs
 fcitx5-chinese-addons-without-browser
-qemu
 rtl88x2bu-dkms-git
 rtl88x2bu-openhd-dkms-git
 rtl88x2bu-cilynx-dkms-git
