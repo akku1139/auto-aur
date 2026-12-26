@@ -66,9 +66,9 @@
       "version": "2026.06.04-1"
     },
     "cbfstool": {
-      "filename": "cbfstool-26.09-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261002-201126-coreboot-utils",
-      "version": "26.09-1"
+      "filename": "cbfstool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": "26.12-1"
     },
     "vboot-utils": {
       "filename": "vboot-utils-159.16883-2-x86_64.pkg.tar.zst",
@@ -299,6 +299,76 @@
       "filename": "pi-coding-agent-0.85.1-1-x86_64.pkg.tar.zst",
       "release_tag": "build-20261224-121353-pi-coding-agent",
       "version": "0.85.1-1"
+    },
+    "ifdtool": {
+      "filename": "ifdtool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "pmh7tool": {
+      "filename": "pmh7tool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "cbmem": {
+      "filename": "cbmem-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "amdfwtool": {
+      "filename": "amdfwtool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "nvramtool": {
+      "filename": "nvramtool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "intelvbttool": {
+      "filename": "intelvbttool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "msrtool": {
+      "filename": "msrtool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "inteltool": {
+      "filename": "inteltool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "acpidump-all": {
+      "filename": "acpidump-all-26.12-1-any.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "me_cleaner": {
+      "filename": "me_cleaner-26.12-1-any.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "autoport": {
+      "filename": "autoport-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "ectool": {
+      "filename": "ectool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "intelmetool": {
+      "filename": "intelmetool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
+    },
+    "superiotool": {
+      "filename": "superiotool-26.12-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-015402-coreboot-utils",
+      "version": ""
     }
   }
 }
