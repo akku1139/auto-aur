@@ -72,7 +72,7 @@
     },
     "vboot-utils": {
       "filename": "vboot-utils-159.16883-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261222-021116-vboot-utils",
+      "release_tag": "build-20261226-022658-vboot-utils",
       "version": "159.16883-2"
     },
     "chromeos-flashrom-git": {
