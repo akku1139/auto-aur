@@ -278,10 +278,10 @@
       "version": "2026.09-1"
     },
     "axial-git": {
-      "filename": "axial-git-r558.g6cf7f90db6-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261225-191100-axial-git",
-      "version": "r277.g13e807f74e-1",
-      "vcs_ref": "6cf7f90db60dc86db8361159fc33a3b70ee7a450"
+      "filename": "axial-git-r565.g1e72d76bf4-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261226-180332-axial-git",
+      "version": "r277.g13e807f74e-2",
+      "vcs_ref": "1e72d76bf4e56c2cddaa3729500cf47c9572158d"
     },
     "python-dtschema-git": {
       "filename": "python-dtschema-git-2026.12.r3.7f5e7dc-1-any.pkg.tar.zst",
@@ -299,76 +299,6 @@
       "filename": "pi-coding-agent-0.85.1-1-x86_64.pkg.tar.zst",
       "release_tag": "build-20261224-121353-pi-coding-agent",
       "version": "0.85.1-1"
-    },
-    "ifdtool": {
-      "filename": "ifdtool-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "acpidump-all": {
-      "filename": "acpidump-all-26.12-2-any.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "nvramtool": {
-      "filename": "nvramtool-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "superiotool": {
-      "filename": "superiotool-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "cbmem": {
-      "filename": "cbmem-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "pmh7tool": {
-      "filename": "pmh7tool-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "ectool": {
-      "filename": "ectool-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "intelvbttool": {
-      "filename": "intelvbttool-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "amdfwtool": {
-      "filename": "amdfwtool-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "msrtool": {
-      "filename": "msrtool-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "me_cleaner": {
-      "filename": "me_cleaner-26.12-2-any.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "autoport": {
-      "filename": "autoport-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "inteltool": {
-      "filename": "inteltool-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
-    },
-    "intelmetool": {
-      "filename": "intelmetool-26.12-2-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261226-175600-coreboot-utils",
-      "version": ""
     }
   }
 }
