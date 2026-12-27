@@ -261,10 +261,10 @@
       "vcs_ref": "7f01f91603f3a85d91a63d5aacec8a1acd672e08"
     },
     "audio.cpp-vulkan-git": {
-      "filename": "audio.cpp-vulkan-git-r1754.cc24933-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261227-073744-audio.cpp-vulkan-git",
+      "filename": "audio.cpp-vulkan-git-r1759.7f01f91-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261227-205137-audio.cpp-vulkan-git",
       "version": "r424.5fda891-1",
-      "vcs_ref": "cc24933d17b03f8bb52f13457607861e321600b4"
+      "vcs_ref": "7f01f91603f3a85d91a63d5aacec8a1acd672e08"
     },
     "nvdriver-git": {
       "filename": "nvdriver-git-0.1.3.ad107.r3424.gdc8a16bd82-1-x86_64.pkg.tar.zst",
