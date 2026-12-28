@@ -255,10 +255,10 @@
       "vcs_ref": "11e88a3eaef5a260cd9ad694870ee736d7b941ae"
     },
     "audio.cpp-git": {
-      "filename": "audio.cpp-git-r1759.7f01f91-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261227-204201-audio.cpp-git",
+      "filename": "audio.cpp-git-r1764.b9cd557-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261228-125732-audio.cpp-git",
       "version": "r336.dd6b089-2",
-      "vcs_ref": "7f01f91603f3a85d91a63d5aacec8a1acd672e08"
+      "vcs_ref": "b9cd5577d44068dba330c61a09f83f6626ba8d07"
     },
     "audio.cpp-vulkan-git": {
       "filename": "audio.cpp-vulkan-git-r1762.11e88a3-1-x86_64.pkg.tar.zst",
@@ -299,11 +299,6 @@
       "filename": "pi-coding-agent-1.12.0-2-x86_64.pkg.tar.zst",
       "release_tag": "build-20261228-014638-pi-coding-agent",
       "version": "1.12.0-2"
-    },
-    "irlume-kcm": {
-      "filename": "irlume-kcm-0.21.0-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261228-124210-irlume",
-      "version": ""
     }
   }
 }
