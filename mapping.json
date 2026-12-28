@@ -296,9 +296,9 @@
       "vcs_ref": "e87ac38fbf9df8c5bb633b2d38c6cf5c30f01a48"
     },
     "pi-coding-agent": {
-      "filename": "pi-coding-agent-0.85.1-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261224-121353-pi-coding-agent",
-      "version": "0.85.1-1"
+      "filename": "pi-coding-agent-1.12.0-2-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261228-014638-pi-coding-agent",
+      "version": "1.12.0-2"
     }
   }
 }
