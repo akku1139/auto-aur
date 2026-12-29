@@ -249,10 +249,10 @@
       "version": "1.4.0-1"
     },
     "audio.cpp-cuda-git": {
-      "filename": "audio.cpp-cuda-git-r1764.b9cd557-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261228-145817-audio.cpp-cuda-git",
+      "filename": "audio.cpp-cuda-git-r1781.d15fcfa-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261229-100927-audio.cpp-cuda-git",
       "version": "r424.5fda891-1",
-      "vcs_ref": "b9cd5577d44068dba330c61a09f83f6626ba8d07"
+      "vcs_ref": "d15fcfa420bb92e9739107d19ccdf0dc797a72a1"
     },
     "audio.cpp-git": {
       "filename": "audio.cpp-git-r1776.0e4a6bb-1-x86_64.pkg.tar.zst",
