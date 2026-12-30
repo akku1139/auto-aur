@@ -222,10 +222,10 @@
       "version": "0.0.19-1"
     },
     "ghidra-mcp-git": {
-      "filename": "ghidra-mcp-git-7.0.0.rc.3.r155.ge9f517d-1-any.pkg.tar.zst",
-      "release_tag": "build-20261229-173750-ghidra-mcp-git",
+      "filename": "ghidra-mcp-git-7.0.0.rc.3.r157.g0f56d54-1-any.pkg.tar.zst",
+      "release_tag": "build-20261230-000006-ghidra-mcp-git",
       "version": "7.0.0.rc.3.r132.g19c36f1-1",
-      "vcs_ref": "e9f517d37788ec1b20bae37ea2b3869468410c74"
+      "vcs_ref": "0f56d547f0058179055445535040fda647be23cb"
     },
     "ghidra-mcp": {
       "filename": "ghidra-mcp-7.3.0-1-any.pkg.tar.zst",
