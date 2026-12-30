@@ -206,10 +206,10 @@
       "vcs_ref": "111d1f2417e9f1c5eeeaee481e1e50f7a16cac74"
     },
     "rtl88x2bu-cilynx-dkms-git": {
-      "filename": "rtl88x2bu-cilynx-dkms-git-r218.9a9aa63-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261228-021107-rtl88x2bu-cilynx-dkms-git",
+      "filename": "rtl88x2bu-cilynx-dkms-git-r220.cb26f89-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20261230-003100-rtl88x2bu-cilynx-dkms-git",
       "version": "r105.e8ad266-2",
-      "vcs_ref": "9a9aa63f28713118722d2fe1200b25b86d923192"
+      "vcs_ref": "cb26f89f88f605b6b25bba9e72ee8a1d8181696f"
     },
     "pipewire-control-center": {
       "filename": "pipewire-control-center-0.6.3-1-any.pkg.tar.zst",
