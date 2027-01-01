@@ -255,10 +255,10 @@
       "vcs_ref": "9297cc8ef65998a77117fe8b3efdfa07ee3618dd"
     },
     "audio.cpp-git": {
-      "filename": "audio.cpp-git-r1834.210d8c0-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261231-075207-audio.cpp-git",
+      "filename": "audio.cpp-git-r1839.4b3ff2c-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20270101-001827-audio.cpp-git",
       "version": "r336.dd6b089-2",
-      "vcs_ref": "210d8c0c0844ab4eee0bdfd8716b3590af05c58e"
+      "vcs_ref": "4b3ff2cc39a452565c17411df8aeee820fe5b9e4"
     },
     "audio.cpp-vulkan-git": {
       "filename": "audio.cpp-vulkan-git-r1838.9297cc8-1-x86_64.pkg.tar.zst",
