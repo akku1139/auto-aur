@@ -233,10 +233,10 @@
       "version": "7.3.0-1"
     },
     "stable-diffusion.cpp-vulkan-git": {
-      "filename": "stable-diffusion.cpp-vulkan-git-r1352.400a530-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20261227-203736-stable-diffusion.cpp-vulkan-git",
+      "filename": "stable-diffusion.cpp-vulkan-git-r1359.46b35a9-1-x86_64.pkg.tar.zst",
+      "release_tag": "build-20270102-073758-stable-diffusion.cpp-vulkan-git",
       "version": "r972.68285df-1",
-      "vcs_ref": "400a53052b71177602590abfb33f8a39829d7d0a"
+      "vcs_ref": "46b35a91792ea73ba31313020ab2fbc63a20a4f9"
     },
     "python-minilzo": {
       "filename": "python-minilzo-1.2-1-x86_64.pkg.tar.zst",
@@ -299,11 +299,6 @@
       "filename": "pi-coding-agent-1.12.0-2-x86_64.pkg.tar.zst",
       "release_tag": "build-20261228-014638-pi-coding-agent",
       "version": "1.12.0-2"
-    },
-    "irlume-kcm": {
-      "filename": "irlume-kcm-0.22.0-1-x86_64.pkg.tar.zst",
-      "release_tag": "build-20270102-002240-irlume",
-      "version": ""
     }
   }
 }
