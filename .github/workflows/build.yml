@@ -231,7 +231,14 @@ jobs:
       - name: Mount host
         run: |
           set -x
-          mount /dev/root /mnt
+          ROOT_DEVICE="$(findmnt -n -o SOURCE --target /__t)"
+          if [ -z "$ROOT_DEVICE" ] || [ ! -b "$ROOT_DEVICE" ]; then
+            echo "Error: cannot resolve host root block device (source: ${ROOT_DEVICE:-unknown})" >&2
+            findmnt --target /__t >&2 || true
+           ls -l /dev/root /dev/mapper >&2 || true
+            exit 1
+          fi
+          mount "$ROOT_DEVICE" /mnt
           mkdir -p /mnt/build /build
           mount --bind /mnt/build /build
           mkdir /build/pacman-cache
