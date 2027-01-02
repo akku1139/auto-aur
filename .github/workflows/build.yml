@@ -231,13 +231,17 @@ jobs:
       - name: Mount host
         run: |
           set -x
-          ROOT_DEVICE="$(findmnt -n -o SOURCE --target /__t)"
-          if [ -z "$ROOT_DEVICE" ] || [ ! -b "$ROOT_DEVICE" ]; then
-            echo "Error: cannot resolve host root block device (source: ${ROOT_DEVICE:-unknown})" >&2
-            findmnt --target /__t >&2 || true
-           ls -l /dev/root /dev/mapper >&2 || true
+          ROOT_DEVNO="$(findmnt -n -o MAJ:MIN --target /__w)"
+          ROOT_DEVICE="$(lsblk -nrpo NAME,MAJ:MIN | awk -v devno="$ROOT_DEVNO" '$2 == devno { print $1; exit }')"
+          
+          if [ -z "$ROOT_DEVNO" ] || [ -z "$ROOT_DEVICE" ] || [ ! -b "$ROOT_DEVICE" ]; then
+            echo "Error: cannot resolve host work-volume block device (MAJ:MIN: ${ROOT_DEVNO:-unknown}, path: ${ROOT_DEVICE:-unknown})" >&2
+            findmnt --target /__w >&2 || true
+            lsblk -o NAME,MAJ:MIN,FSTYPE,MOUNTPOINTS >&2 || true
+            ls -l /dev/root /dev/mapper >&2 || true
             exit 1
           fi
+          
           mount "$ROOT_DEVICE" /mnt
           mkdir -p /mnt/build /build
           mount --bind /mnt/build /build
