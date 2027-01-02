@@ -231,16 +231,20 @@ jobs:
       - name: Mount host
         run: |
           set -x
-          ROOT_DEVNO="$(findmnt -n -o MAJ:MIN --target /__w)"
-          ROOT_DEVICE="$(lsblk -nrpo NAME,MAJ:MIN | awk -v devno="$ROOT_DEVNO" '$2 == devno { print $1; exit }')"
+          ROOT_FS_LINE="$(
+            df -P --output=source,target /__w /__t |
+              awk '$1 ~ /^\/dev\// { print $1, $2; exit }'
+          )"
           
-          if [ -z "$ROOT_DEVNO" ] || [ -z "$ROOT_DEVICE" ] || [ ! -b "$ROOT_DEVICE" ]; then
-            echo "Error: cannot resolve host work-volume block device (MAJ:MIN: ${ROOT_DEVNO:-unknown}, path: ${ROOT_DEVICE:-unknown})" >&2
-            findmnt --target /__w >&2 || true
-            lsblk -o NAME,MAJ:MIN,FSTYPE,MOUNTPOINTS >&2 || true
-            ls -l /dev/root /dev/mapper >&2 || true
+          if [ -z "$ROOT_FS_LINE" ]; then
+            echo "Error: host filesystem not found" >&2
+            df -h >&2
             exit 1
           fi
+          
+          read -r ROOT_DEVICE ROOT_MOUNT <<EOF
+          $ROOT_FS_LINE
+          EOF
           
           mount "$ROOT_DEVICE" /mnt
           mkdir -p /mnt/build /build
