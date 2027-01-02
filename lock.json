@@ -2,30 +2,11 @@
   "version": 1,
   "packages": [
     {
-      "name": "chromeos-flashrom-git",
-      "pkgbase": "chromeos-flashrom-git",
-      "version": "r4051.90795b2cc-2",
-      "deps": [],
-      "build_order": 0,
-      "local": false,
-      "custom": false,
-      "vcs_ref": "62dbe29195fefac0a7ca77fd58e9ce9f6d1e4fc2"
-    },
-    {
-      "name": "cbfstool",
-      "pkgbase": "coreboot-utils",
-      "version": "26.12-2",
-      "deps": [],
-      "build_order": 1,
-      "local": false,
-      "custom": false
-    },
-    {
       "name": "libstdc++5",
       "pkgbase": "libstdc++5",
       "version": "3.3.6-11",
       "deps": [],
-      "build_order": 2,
+      "build_order": 0,
       "local": false,
       "custom": false
     },
@@ -34,9 +15,28 @@
       "pkgbase": "qt5-websockets",
       "version": "5.15.19+kde+r2-1",
       "deps": [],
-      "build_order": 3,
+      "build_order": 1,
       "local": false,
       "custom": false
+    },
+    {
+      "name": "cbfstool",
+      "pkgbase": "coreboot-utils",
+      "version": "26.12-2",
+      "deps": [],
+      "build_order": 2,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "chromeos-flashrom-git",
+      "pkgbase": "chromeos-flashrom-git",
+      "version": "r4051.90795b2cc-2",
+      "deps": [],
+      "build_order": 3,
+      "local": false,
+      "custom": false,
+      "vcs_ref": "62dbe29195fefac0a7ca77fd58e9ce9f6d1e4fc2"
     },
     {
       "name": "python-minilzo",
@@ -48,219 +48,47 @@
       "custom": false
     },
     {
-      "name": "nijigenerate-bin",
-      "pkgbase": "nijigenerate-bin",
-      "version": "v1.0.0beta4-1",
+      "name": "walker",
+      "pkgbase": "walker",
+      "version": "2.17.2-1",
       "deps": [],
       "build_order": 5,
       "local": false,
       "custom": false
     },
     {
-      "name": "axial-git",
-      "pkgbase": "axial-git",
-      "version": "r277.g13e807f74e-2",
+      "name": "nijiexpose-bin",
+      "pkgbase": "nijiexpose-bin",
+      "version": "v1.0.0beta3.dlast-1",
       "deps": [],
       "build_order": 6,
       "local": false,
-      "custom": false,
-      "vcs_ref": "45d95519a06b5ceb26840f03916678f2587f7b1a"
+      "custom": false
     },
     {
-      "name": "faketty",
-      "pkgbase": "faketty",
-      "version": "1.0.22-1",
+      "name": "spicetify-bin",
+      "pkgbase": "spicetify-bin",
+      "version": "2.46.7-1",
       "deps": [],
       "build_order": 7,
       "local": false,
       "custom": false
     },
     {
-      "name": "python-dtschema-git",
-      "pkgbase": "python-dtschema-git",
-      "version": "2026.06.r1.2203c17-1",
+      "name": "faketty",
+      "pkgbase": "faketty",
+      "version": "1.0.22-1",
       "deps": [],
       "build_order": 8,
       "local": false,
-      "custom": false,
-      "vcs_ref": "7f5e7dc518de66b6ca1ad04fbefb60af09b84fdf"
-    },
-    {
-      "name": "stable-diffusion.cpp-vulkan-git",
-      "pkgbase": "stable-diffusion.cpp-vulkan-git",
-      "version": "r972.68285df-1",
-      "deps": [],
-      "build_order": 9,
-      "local": false,
-      "custom": false,
-      "vcs_ref": "400a53052b71177602590abfb33f8a39829d7d0a"
+      "custom": false
     },
     {
       "name": "tunnel-client",
       "pkgbase": "tunnel-client",
       "version": "0.0.19-1",
       "deps": [],
-      "build_order": 10,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "hazkey-zenzai-model",
-      "pkgbase": "hazkey-zenzai-model",
-      "version": "0.1-1",
-      "deps": [],
-      "build_order": 11,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "yt-dlp-ejs-anyruntime",
-      "pkgbase": "yt-dlp-ejs-anyruntime",
-      "version": "0.9.0-1",
-      "deps": [],
-      "build_order": 12,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "wakatime",
-      "pkgbase": "wakatime",
-      "version": "2.28.5-2",
-      "deps": [],
-      "build_order": 13,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "quickjs",
-      "pkgbase": "quickjs",
-      "version": "2026.06.04-1",
-      "deps": [],
-      "build_order": 14,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "python-dt-schema",
-      "pkgbase": "python-dt-schema",
-      "version": "2026.09-1",
-      "deps": [],
-      "build_order": 15,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "irlume",
-      "pkgbase": "irlume",
-      "version": "0.21.0-1",
-      "deps": [],
-      "build_order": 16,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "osu-lazer",
-      "pkgbase": "osu-lazer",
-      "version": "2026.1231.0-1",
-      "deps": [],
-      "build_order": 17,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "bankstown",
-      "pkgbase": "bankstown",
-      "version": "1.1.0-2",
-      "deps": [],
-      "build_order": 18,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "rtl88x2bu-dkms-git",
-      "pkgbase": "rtl88x2bu-dkms-git",
-      "version": "5.13.1.r209.fcf8bf2-1",
-      "deps": [],
-      "build_order": 19,
-      "local": false,
-      "custom": false,
-      "vcs_ref": "3575fc412fdde42124169e00821f6bc1b1118eab"
-    },
-    {
-      "name": "pi-ext-cursor-rules",
-      "pkgbase": "pi-ext-cursor-rules",
-      "version": "1.0.1-1",
-      "deps": [],
-      "build_order": 20,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "pi-coding-agent-git",
-      "pkgbase": "pi-coding-agent-git",
-      "version": "1.8.0.r613.g0c09d43a72-1",
-      "deps": [],
-      "build_order": 21,
-      "local": false,
-      "custom": false,
-      "vcs_ref": "3ae0194a72af8033049b6b9afded174d718f1086"
-    },
-    {
-      "name": "vboot-utils",
-      "pkgbase": "vboot-utils",
-      "version": "159.16883-2",
-      "deps": [
-        "cbfstool",
-        "chromeos-flashrom-git"
-      ],
-      "build_order": 22,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "luma-bin",
-      "pkgbase": "luma-bin",
-      "version": "5.1.0-1",
-      "deps": [],
-      "build_order": 23,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "audio.cpp-vulkan-git",
-      "pkgbase": "audio.cpp-vulkan-git",
-      "version": "r424.5fda891-1",
-      "deps": [],
-      "build_order": 24,
-      "local": false,
-      "custom": false,
-      "vcs_ref": "c9cdba296130a9e214416ef28d81ed79f1c5a87b"
-    },
-    {
-      "name": "rtl88x2bu-cilynx-dkms-git",
-      "pkgbase": "rtl88x2bu-cilynx-dkms-git",
-      "version": "r105.e8ad266-2",
-      "deps": [],
-      "build_order": 25,
-      "local": false,
-      "custom": false,
-      "vcs_ref": "35e6eda67354091b31725826e289c739073fa19d"
-    },
-    {
-      "name": "nijiexpose-bin",
-      "pkgbase": "nijiexpose-bin",
-      "version": "v1.0.0beta3.dlast-1",
-      "deps": [],
-      "build_order": 26,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "zsh-fast-syntax-highlighting",
-      "pkgbase": "zsh-fast-syntax-highlighting",
-      "version": "1.56-1",
-      "deps": [],
-      "build_order": 27,
+      "build_order": 9,
       "local": false,
       "custom": false
     },
@@ -269,53 +97,8 @@
       "pkgbase": "fcitx5-hazkey",
       "version": "0.2.1-2",
       "deps": [],
-      "build_order": 28,
+      "build_order": 10,
       "local": false,
-      "custom": false
-    },
-    {
-      "name": "overte-appimage",
-      "pkgbase": "overte-appimage",
-      "version": "2026.10.1-1",
-      "deps": [],
-      "build_order": 29,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "vencord-installer",
-      "pkgbase": "vencord-installer",
-      "version": "1.6.1-1",
-      "deps": [],
-      "build_order": 30,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "ghidra-mcp",
-      "pkgbase": "ghidra-mcp",
-      "version": "7.3.0-1",
-      "deps": [],
-      "build_order": 31,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "vencord-installer-cli-bin",
-      "pkgbase": "vencord-installer-cli-bin",
-      "version": "1.6.1-1",
-      "deps": [],
-      "build_order": 32,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "auto-aur-keyring",
-      "pkgbase": "auto-aur-keyring",
-      "version": "20240923-1",
-      "deps": [],
-      "build_order": 33,
-      "local": true,
       "custom": false
     },
     {
@@ -323,127 +106,73 @@
       "pkgbase": "pi-ext-spellcheck",
       "version": "0.1.1-1",
       "deps": [],
-      "build_order": 34,
+      "build_order": 11,
       "local": false,
       "custom": false
     },
     {
-      "name": "auto-aur-mirrorlist",
-      "pkgbase": "auto-aur-mirrorlist",
-      "version": "20260606-1",
+      "name": "tascam-control-panel-git",
+      "pkgbase": "tascam-control-panel-git",
+      "version": "r141.b013e2e-1",
       "deps": [],
-      "build_order": 35,
-      "local": true,
-      "custom": false
-    },
-    {
-      "name": "pi-ext-awsdocs",
-      "pkgbase": "pi-ext-awsdocs",
-      "version": "1.1.0-1",
-      "deps": [],
-      "build_order": 36,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "nvdriver-git",
-      "pkgbase": "nvdriver-git",
-      "version": "0.1.3.ad107.r1984.g40bef8d0c2-1",
-      "deps": [],
-      "build_order": 37,
+      "build_order": 12,
       "local": false,
       "custom": false,
-      "vcs_ref": "c671e8303f39de7c7489ef72d9ee12f623e7d6cf"
+      "vcs_ref": "b013e2e0f8a574233970382b38b1d4b605a3b7d6"
+    },
+    {
+      "name": "fcitx5-chinese-addons-without-browser",
+      "pkgbase": "fcitx5-chinese-addons-without-browser",
+      "version": "5.1.14-1",
+      "deps": [],
+      "build_order": 13,
+      "local": false,
+      "custom": false
     },
     {
       "name": "fcitx5-hazkey-bin",
       "pkgbase": "fcitx5-hazkey-bin",
       "version": "0.2.1-2",
       "deps": [],
-      "build_order": 38,
+      "build_order": 14,
       "local": false,
       "custom": false
     },
     {
-      "name": "walker",
-      "pkgbase": "walker",
-      "version": "2.17.2-1",
-      "deps": [],
-      "build_order": 39,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "pi-coding-agent-bin",
-      "pkgbase": "pi-coding-agent-bin",
-      "version": "1.12.0-1",
-      "deps": [],
-      "build_order": 40,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "audio.cpp-cuda-git",
-      "pkgbase": "audio.cpp-cuda-git",
+      "name": "audio.cpp-vulkan-git",
+      "pkgbase": "audio.cpp-vulkan-git",
       "version": "r424.5fda891-1",
       "deps": [],
-      "build_order": 41,
+      "build_order": 15,
       "local": false,
       "custom": false,
       "vcs_ref": "c9cdba296130a9e214416ef28d81ed79f1c5a87b"
     },
     {
-      "name": "snowflake-pt-proxy",
-      "pkgbase": "snowflake-pt-proxy",
-      "version": "2.15.3-1",
+      "name": "vencord-installer",
+      "pkgbase": "vencord-installer",
+      "version": "1.6.1-1",
       "deps": [],
-      "build_order": 42,
+      "build_order": 16,
       "local": false,
       "custom": false
     },
     {
-      "name": "osu-mime",
-      "pkgbase": "osu-mime",
-      "version": "0.1-3",
+      "name": "audio.cpp-git",
+      "pkgbase": "audio.cpp-git",
+      "version": "r336.dd6b089-2",
       "deps": [],
-      "build_order": 43,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "rtl88x2bu-openhd-dkms-git",
-      "pkgbase": "rtl88x2bu-openhd-dkms-git",
-      "version": "5.13.1.r229.g0f4686b-7",
-      "deps": [],
-      "build_order": 44,
+      "build_order": 17,
       "local": false,
       "custom": false,
-      "vcs_ref": "111d1f2417e9f1c5eeeaee481e1e50f7a16cac74"
+      "vcs_ref": "c9cdba296130a9e214416ef28d81ed79f1c5a87b"
     },
     {
-      "name": "pipewire-control-center",
-      "pkgbase": "pipewire-control-center",
-      "version": "0.6.3-1",
+      "name": "spicetify-cli",
+      "pkgbase": "spicetify-cli",
+      "version": "2.47.0-1",
       "deps": [],
-      "build_order": 45,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "mozc",
-      "pkgbase": "mozc",
-      "version": "3.35.6354-1",
-      "deps": [],
-      "build_order": 46,
-      "local": false,
-      "custom": false
-    },
-    {
-      "name": "pi-coding-agent",
-      "pkgbase": "pi-coding-agent",
-      "version": "1.12.0-2",
-      "deps": [],
-      "build_order": 47,
+      "build_order": 18,
       "local": false,
       "custom": false
     },
@@ -455,26 +184,213 @@
         "qt5-websockets",
         "libstdc++5"
       ],
-      "build_order": 48,
+      "build_order": 19,
       "local": false,
       "custom": false
     },
     {
-      "name": "audio.cpp-git",
-      "pkgbase": "audio.cpp-git",
-      "version": "r336.dd6b089-2",
+      "name": "overte-appimage",
+      "pkgbase": "overte-appimage",
+      "version": "2026.10.1-1",
       "deps": [],
-      "build_order": 49,
+      "build_order": 20,
       "local": false,
-      "custom": false,
-      "vcs_ref": "c9cdba296130a9e214416ef28d81ed79f1c5a87b"
+      "custom": false
     },
     {
-      "name": "spicetify-cli",
-      "pkgbase": "spicetify-cli",
-      "version": "2.47.0-1",
+      "name": "auto-aur-mirrorlist",
+      "pkgbase": "auto-aur-mirrorlist",
+      "version": "20260606-1",
       "deps": [],
-      "build_order": 50,
+      "build_order": 21,
+      "local": true,
+      "custom": false
+    },
+    {
+      "name": "pipewire-control-center",
+      "pkgbase": "pipewire-control-center",
+      "version": "0.6.3-1",
+      "deps": [],
+      "build_order": 22,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "axial-git",
+      "pkgbase": "axial-git",
+      "version": "r277.g13e807f74e-2",
+      "deps": [],
+      "build_order": 23,
+      "local": false,
+      "custom": false,
+      "vcs_ref": "45d95519a06b5ceb26840f03916678f2587f7b1a"
+    },
+    {
+      "name": "rtl88x2bu-cilynx-dkms-git",
+      "pkgbase": "rtl88x2bu-cilynx-dkms-git",
+      "version": "r105.e8ad266-2",
+      "deps": [],
+      "build_order": 24,
+      "local": false,
+      "custom": false,
+      "vcs_ref": "35e6eda67354091b31725826e289c739073fa19d"
+    },
+    {
+      "name": "pi-coding-agent",
+      "pkgbase": "pi-coding-agent",
+      "version": "1.12.0-2",
+      "deps": [],
+      "build_order": 25,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "python-dt-schema",
+      "pkgbase": "python-dt-schema",
+      "version": "2026.09-1",
+      "deps": [],
+      "build_order": 26,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "auto-aur-keyring",
+      "pkgbase": "auto-aur-keyring",
+      "version": "20240923-1",
+      "deps": [],
+      "build_order": 27,
+      "local": true,
+      "custom": false
+    },
+    {
+      "name": "luma-bin",
+      "pkgbase": "luma-bin",
+      "version": "5.1.0-1",
+      "deps": [],
+      "build_order": 28,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "quickjs",
+      "pkgbase": "quickjs",
+      "version": "2026.06.04-1",
+      "deps": [],
+      "build_order": 29,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "wakatime",
+      "pkgbase": "wakatime",
+      "version": "2.28.5-2",
+      "deps": [],
+      "build_order": 30,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "pi-coding-agent-git",
+      "pkgbase": "pi-coding-agent-git",
+      "version": "1.8.0.r613.g0c09d43a72-1",
+      "deps": [],
+      "build_order": 31,
+      "local": false,
+      "custom": false,
+      "vcs_ref": "fb582c9f461a7b5711aff99d59de29aff4d0be96"
+    },
+    {
+      "name": "nijigenerate-bin",
+      "pkgbase": "nijigenerate-bin",
+      "version": "v1.0.0beta4-1",
+      "deps": [],
+      "build_order": 32,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "rtl88x2bu-openhd-dkms-git",
+      "pkgbase": "rtl88x2bu-openhd-dkms-git",
+      "version": "5.13.1.r229.g0f4686b-7",
+      "deps": [],
+      "build_order": 33,
+      "local": false,
+      "custom": false,
+      "vcs_ref": "111d1f2417e9f1c5eeeaee481e1e50f7a16cac74"
+    },
+    {
+      "name": "meltype-chimera-git",
+      "pkgbase": "meltype-chimera-git",
+      "version": "r6153.cd2f0a2c-3",
+      "deps": [],
+      "build_order": 34,
+      "local": false,
+      "custom": false,
+      "vcs_ref": "8166e8f4f0ba8dcc3aeee2eaa71f6d367e97a659"
+    },
+    {
+      "name": "vboot-utils",
+      "pkgbase": "vboot-utils",
+      "version": "159.16883-2",
+      "deps": [
+        "chromeos-flashrom-git",
+        "cbfstool"
+      ],
+      "build_order": 35,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "pi-ext-cursor-rules",
+      "pkgbase": "pi-ext-cursor-rules",
+      "version": "1.0.1-1",
+      "deps": [],
+      "build_order": 36,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "pi-ext-awsdocs",
+      "pkgbase": "pi-ext-awsdocs",
+      "version": "1.1.0-1",
+      "deps": [],
+      "build_order": 37,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "zsh-fast-syntax-highlighting",
+      "pkgbase": "zsh-fast-syntax-highlighting",
+      "version": "1.56-1",
+      "deps": [],
+      "build_order": 38,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "bankstown",
+      "pkgbase": "bankstown",
+      "version": "1.1.0-2",
+      "deps": [],
+      "build_order": 39,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "osu-mime",
+      "pkgbase": "osu-mime",
+      "version": "0.1-3",
+      "deps": [],
+      "build_order": 40,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "snowflake-pt-proxy",
+      "pkgbase": "snowflake-pt-proxy",
+      "version": "2.15.3-1",
+      "deps": [],
+      "build_order": 41,
       "local": false,
       "custom": false
     },
@@ -485,116 +401,200 @@
       "deps": [
         "python-minilzo"
       ],
-      "build_order": 51,
+      "build_order": 42,
       "local": false,
       "custom": false
+    },
+    {
+      "name": "vencord-installer-cli-bin",
+      "pkgbase": "vencord-installer-cli-bin",
+      "version": "1.6.1-1",
+      "deps": [],
+      "build_order": 43,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "mozc",
+      "pkgbase": "mozc",
+      "version": "3.35.6354-1",
+      "deps": [],
+      "build_order": 44,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "irlume",
+      "pkgbase": "irlume",
+      "version": "0.22.0-1",
+      "deps": [],
+      "build_order": 45,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "audio.cpp-cuda-git",
+      "pkgbase": "audio.cpp-cuda-git",
+      "version": "r424.5fda891-1",
+      "deps": [],
+      "build_order": 46,
+      "local": false,
+      "custom": false,
+      "vcs_ref": "c9cdba296130a9e214416ef28d81ed79f1c5a87b"
+    },
+    {
+      "name": "stable-diffusion.cpp-vulkan-git",
+      "pkgbase": "stable-diffusion.cpp-vulkan-git",
+      "version": "r972.68285df-1",
+      "deps": [],
+      "build_order": 47,
+      "local": false,
+      "custom": false,
+      "vcs_ref": "400a53052b71177602590abfb33f8a39829d7d0a"
     },
     {
       "name": "ghidra-mcp-git",
       "pkgbase": "ghidra-mcp-git",
       "version": "7.0.0.rc.3.r132.g19c36f1-1",
       "deps": [],
-      "build_order": 52,
+      "build_order": 48,
       "local": false,
       "custom": false,
       "vcs_ref": "eee324279a8307ed3ea66f8fddb700ac560d96b4"
     },
     {
-      "name": "tascam-control-panel-git",
-      "pkgbase": "tascam-control-panel-git",
-      "version": "r141.b013e2e-1",
+      "name": "python-dtschema-git",
+      "pkgbase": "python-dtschema-git",
+      "version": "2026.06.r1.2203c17-1",
+      "deps": [],
+      "build_order": 49,
+      "local": false,
+      "custom": false,
+      "vcs_ref": "7f5e7dc518de66b6ca1ad04fbefb60af09b84fdf"
+    },
+    {
+      "name": "nvdriver-git",
+      "pkgbase": "nvdriver-git",
+      "version": "0.1.3.ad107.r1984.g40bef8d0c2-1",
+      "deps": [],
+      "build_order": 50,
+      "local": false,
+      "custom": false,
+      "vcs_ref": "c671e8303f39de7c7489ef72d9ee12f623e7d6cf"
+    },
+    {
+      "name": "pi-coding-agent-bin",
+      "pkgbase": "pi-coding-agent-bin",
+      "version": "1.12.0-1",
+      "deps": [],
+      "build_order": 51,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "ghidra-mcp",
+      "pkgbase": "ghidra-mcp",
+      "version": "7.3.0-1",
+      "deps": [],
+      "build_order": 52,
+      "local": false,
+      "custom": false
+    },
+    {
+      "name": "osu-lazer",
+      "pkgbase": "osu-lazer",
+      "version": "2026.1231.0-1",
       "deps": [],
       "build_order": 53,
       "local": false,
-      "custom": false,
-      "vcs_ref": "b013e2e0f8a574233970382b38b1d4b605a3b7d6"
+      "custom": false
     },
     {
-      "name": "spicetify-bin",
-      "pkgbase": "spicetify-bin",
-      "version": "2.46.7-1",
+      "name": "hazkey-zenzai-model",
+      "pkgbase": "hazkey-zenzai-model",
+      "version": "0.1-1",
       "deps": [],
       "build_order": 54,
       "local": false,
       "custom": false
     },
     {
-      "name": "fcitx5-chinese-addons-without-browser",
-      "pkgbase": "fcitx5-chinese-addons-without-browser",
-      "version": "5.1.14-1",
+      "name": "yt-dlp-ejs-anyruntime",
+      "pkgbase": "yt-dlp-ejs-anyruntime",
+      "version": "0.9.0-1",
       "deps": [],
       "build_order": 55,
       "local": false,
       "custom": false
     },
     {
-      "name": "meltype-chimera-git",
-      "pkgbase": "meltype-chimera-git",
-      "version": "r6153.cd2f0a2c-3",
+      "name": "rtl88x2bu-dkms-git",
+      "pkgbase": "rtl88x2bu-dkms-git",
+      "version": "5.13.1.r209.fcf8bf2-1",
       "deps": [],
       "build_order": 56,
       "local": false,
       "custom": false,
-      "vcs_ref": "e87ac38fbf9df8c5bb633b2d38c6cf5c30f01a48"
+      "vcs_ref": "3575fc412fdde42124169e00821f6bc1b1118eab"
     }
   ],
   "build_order": [
-    "chromeos-flashrom-git",
-    "cbfstool",
     "libstdc++5",
     "qt5-websockets",
+    "cbfstool",
+    "chromeos-flashrom-git",
     "python-minilzo",
-    "nijigenerate-bin",
-    "axial-git",
-    "faketty",
-    "python-dtschema-git",
-    "stable-diffusion.cpp-vulkan-git",
-    "tunnel-client",
-    "hazkey-zenzai-model",
-    "yt-dlp-ejs-anyruntime",
-    "wakatime",
-    "quickjs",
-    "python-dt-schema",
-    "irlume",
-    "osu-lazer",
-    "bankstown",
-    "rtl88x2bu-dkms-git",
-    "pi-ext-cursor-rules",
-    "pi-coding-agent-git",
-    "vboot-utils",
-    "luma-bin",
-    "audio.cpp-vulkan-git",
-    "rtl88x2bu-cilynx-dkms-git",
-    "nijiexpose-bin",
-    "zsh-fast-syntax-highlighting",
-    "fcitx5-hazkey",
-    "overte-appimage",
-    "vencord-installer",
-    "ghidra-mcp",
-    "vencord-installer-cli-bin",
-    "auto-aur-keyring",
-    "pi-ext-spellcheck",
-    "auto-aur-mirrorlist",
-    "pi-ext-awsdocs",
-    "nvdriver-git",
-    "fcitx5-hazkey-bin",
     "walker",
-    "pi-coding-agent-bin",
-    "audio.cpp-cuda-git",
-    "snowflake-pt-proxy",
-    "osu-mime",
-    "rtl88x2bu-openhd-dkms-git",
-    "pipewire-control-center",
-    "mozc",
-    "pi-coding-agent",
-    "overte-server-bin",
+    "nijiexpose-bin",
+    "spicetify-bin",
+    "faketty",
+    "tunnel-client",
+    "fcitx5-hazkey",
+    "pi-ext-spellcheck",
+    "tascam-control-panel-git",
+    "fcitx5-chinese-addons-without-browser",
+    "fcitx5-hazkey-bin",
+    "audio.cpp-vulkan-git",
+    "vencord-installer",
     "audio.cpp-git",
     "spicetify-cli",
+    "overte-server-bin",
+    "overte-appimage",
+    "auto-aur-mirrorlist",
+    "pipewire-control-center",
+    "axial-git",
+    "rtl88x2bu-cilynx-dkms-git",
+    "pi-coding-agent",
+    "python-dt-schema",
+    "auto-aur-keyring",
+    "luma-bin",
+    "quickjs",
+    "wakatime",
+    "pi-coding-agent-git",
+    "nijigenerate-bin",
+    "rtl88x2bu-openhd-dkms-git",
+    "meltype-chimera-git",
+    "vboot-utils",
+    "pi-ext-cursor-rules",
+    "pi-ext-awsdocs",
+    "zsh-fast-syntax-highlighting",
+    "bankstown",
+    "osu-mime",
+    "snowflake-pt-proxy",
     "vmlinux-to-elf",
+    "vencord-installer-cli-bin",
+    "mozc",
+    "irlume",
+    "audio.cpp-cuda-git",
+    "stable-diffusion.cpp-vulkan-git",
     "ghidra-mcp-git",
-    "tascam-control-panel-git",
-    "spicetify-bin",
-    "fcitx5-chinese-addons-without-browser",
-    "meltype-chimera-git"
+    "python-dtschema-git",
+    "nvdriver-git",
+    "pi-coding-agent-bin",
+    "ghidra-mcp",
+    "osu-lazer",
+    "hazkey-zenzai-model",
+    "yt-dlp-ejs-anyruntime",
+    "rtl88x2bu-dkms-git"
   ]
 }
