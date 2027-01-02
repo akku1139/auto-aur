@@ -201,7 +201,7 @@ jobs:
             cache-v2-
 
       - name: Install build tools
-        run: bash scripts/setup-pacman.sh base-devel python jq devtools docker github-cli pyalpm
+        run: bash scripts/setup-pacman.sh base-devel python jq devtools docker docker-buildx github-cli pyalpm
 
       - name: Local setup
         run: |
