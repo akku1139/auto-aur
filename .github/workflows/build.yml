@@ -232,7 +232,7 @@ jobs:
         run: |
           set -x
           ROOT_FS_LINE="$(
-            df -P --output=source,target /__w /__t |
+            df --output=source,target /__w /__t |
               awk '$1 ~ /^\/dev\// { print $1, $2; exit }'
           )"
           
